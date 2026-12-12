@@ -52,3 +52,10 @@ resources:
             - task_key: pos_data_quality 
           notebook_task:
             notebook_path: "../silver_to_gold_layer.ipynb"
+
+        # PIPELINE 4: DATA MARTS (MATERIALIZED VIEWS)
+        - task_key: gold_data_marts
+          depends_on:
+            - task_key: gold_star_schema
+          notebook_task:
+            notebook_path: "../data_marts.ipynb"
